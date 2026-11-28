@@ -64,7 +64,7 @@ export class PessoasController {
   @UseGuards(AuthTokenGuard)
   @UseInterceptors(FileInterceptor('file'))
   @Post('upload-picture')
-  uploadPicture(
+  async uploadPicture(
     @UploadedFile() file: Express.Multer.File,
     @TokenPayloadParam() tokenPayload: TokenPayloadDto,
   ) {
@@ -74,7 +74,10 @@ export class PessoasController {
       .toLowerCase()
       .substring(1);
     const fileName = `${tokenPayload.sub}.${fileExtension}`;
-    const fileFullpath = 
+    const fileFullpath = path.resolve(process.cwd(), 'pictures', fileName);
+
+    await fs.writeFile(fileFullpath, file.buffer);
+
     return {
       fieldname: file.fieldname,
       originalname: file.originalname,

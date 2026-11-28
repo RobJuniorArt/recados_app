@@ -73,8 +73,8 @@ export class PessoasController {
       .extname(file.originalname)
       .toLowerCase()
       .substring(1);
-      const fileName = 
-    console.log(fileExtension);
+    const fileName = `${tokenPayload.sub}.${fileExtension}`;
+    const fileFullpath = 
     return {
       fieldname: file.fieldname,
       originalname: file.originalname,

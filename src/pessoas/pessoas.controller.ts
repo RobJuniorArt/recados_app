@@ -68,6 +68,13 @@ export class PessoasController {
     @UploadedFile() file: Express.Multer.File,
     @TokenPayloadParam() tokenPayload: TokenPayloadDto,
   ) {
+    const mimeType = file.mimetype;
+    const fileExtension = path
+      .extname(file.originalname)
+      .toLowerCase()
+      .substring(1);
+      const fileName = 
+    console.log(fileExtension);
     return {
       fieldname: file.fieldname,
       originalname: file.originalname,

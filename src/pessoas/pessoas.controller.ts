@@ -12,6 +12,7 @@ import {
   UploadedFile,
   ParseFilePipe,
   MaxFileSizeValidator,
+  FileTypeValidator,
 } from '@nestjs/common';
 import { PessoasService } from './pessoas.service';
 import { CreatePessoaDto } from './dto/create-pessoa.dto';
@@ -69,7 +70,10 @@ export class PessoasController {
   async uploadPicture(
     @UploadedFile(
       new ParseFilePipe({
-        validators: [new MaxFileSizeValidator({ maxSize: 10 * (1024 * 1024) })],
+        validators: [
+          new MaxFileSizeValidator({ maxSize: 10 * (1024 * 1024) }),
+          new FileTypeValidator({ fileType: 'image/jpg' }),
+        ],
       }),
     )
     file: Express.Multer.File,

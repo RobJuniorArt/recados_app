@@ -93,6 +93,8 @@ export class PessoasController {
     const fileName = `${tokenPayload.sub}.${fileExtension}`;
     const fileFullpath = path.resolve(process.cwd(), 'pictures', fileName);
 
+    //file-type image-type sharp - bibliotecas que leem o buffer e distinguem o que é o arquivo.
+
     await fs.writeFile(fileFullpath, file.buffer);
 
     return {

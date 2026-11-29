@@ -73,10 +73,10 @@ export class PessoasController {
     @UploadedFile(
       new ParseFilePipeBuilder()
         .addFileTypeValidator({
-          fileType: 'jpeg',
+          fileType: /jpeg|jpg|png/g,
         })
         .addMaxSizeValidator({
-          maxSize: 1000,
+          maxSize: 10 * (1024 * 1024),
         })
         .build({
           errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,

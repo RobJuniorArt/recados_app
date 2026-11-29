@@ -15,6 +15,7 @@ import {
   FileTypeValidator,
   ParseFilePipeBuilder,
   HttpStatus,
+  BadRequestException,
 } from '@nestjs/common';
 import { PessoasService } from './pessoas.service';
 import { CreatePessoaDto } from './dto/create-pessoa.dto';
@@ -85,6 +86,9 @@ export class PessoasController {
     file: Express.Multer.File,
     @TokenPayloadParam() tokenPayload: TokenPayloadDto,
   ) {
+    if (file.size < 1024) {
+      throw new BadRequestException('file too small');
+    }
     const mimeType = file.mimetype;
     const fileExtension = path
       .extname(file.originalname)

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -11,6 +12,8 @@ import { Pessoa } from './entities/pessoa.entity';
 import { Repository } from 'typeorm';
 import { HashingService } from 'src/auth/hashing/hashing.service';
 import { TokenPayloadDto } from 'src/auth/dto/token-payload.dto';
+import * as path from 'path';
+import * as fs from 'fs/promises';
 
 @Injectable()
 export class PessoasService {
@@ -111,5 +114,30 @@ export class PessoasService {
     }
 
     return this.pessoaRepository.remove(pessoa);
+  }
+
+  async uploadPiture(file: Express.Multer.File, tokenPayload: TokenPayloadDto) {
+    if (file.size < 1024) {
+      throw new BadRequestException('file too small');
+    }
+    const mimeType = file.mimetype;
+    const fileExtension = path
+      .extname(file.originalname)
+      .toLowerCase()
+      .substring(1);
+    const fileName = `${tokenPayload.sub}.${fileExtension}`;
+    const fileFullpath = path.resolve(process.cwd(), 'pictures', fileName);
+
+    //file-type image-type sharp - bibliotecas que leem o buffer e distinguem o que é o arquivo.
+
+    await fs.writeFile(fileFullpath, file.buffer);
+
+    return {
+      fieldname: file.fieldname,
+      originalname: file.originalname,
+      mimetype: file.mimetype,
+      buffer: {},
+      size: file.size,
+    };
   }
 }

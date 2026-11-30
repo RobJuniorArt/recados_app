@@ -27,7 +27,7 @@
     "@nestjs/jwt": "^12.0.5",
     "@nestjs/mapped-types": "^12.0.0",
     "@nestjs/platform-express": "^11.0.1",
-    "@nestjs/serve-static": "^12.1.1",
+    "@nestjs/serve-static": "^5.0.5",
     "@nestjs/typeorm": "^12.0.1",
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",

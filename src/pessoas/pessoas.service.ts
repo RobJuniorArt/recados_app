@@ -116,10 +116,16 @@ export class PessoasService {
     return this.pessoaRepository.remove(pessoa);
   }
 
-  async uploadPiture(file: Express.Multer.File, tokenPayload: TokenPayloadDto) {
+  async uploadPicture(
+    file: Express.Multer.File,
+    tokenPayload: TokenPayloadDto,
+  ) {
     if (file.size < 1024) {
       throw new BadRequestException('file too small');
     }
+
+    const pessoa = await this.findOne(tokenPayload.sub);
+
     const mimeType = file.mimetype;
     const fileExtension = path
       .extname(file.originalname)
@@ -132,12 +138,9 @@ export class PessoasService {
 
     await fs.writeFile(fileFullpath, file.buffer);
 
-    return {
-      fieldname: file.fieldname,
-      originalname: file.originalname,
-      mimetype: file.mimetype,
-      buffer: {},
-      size: file.size,
-    };
+    pessoa.picture = fileName;
+    await this.pessoaRepository.save(pessoa);
+
+    return pessoa;
   }
 }

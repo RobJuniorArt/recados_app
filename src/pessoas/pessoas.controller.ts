@@ -80,6 +80,6 @@ export class PessoasController {
     file: Express.Multer.File,
     @TokenPayloadParam() tokenPayload: TokenPayloadDto,
   ) {
-    return this.pessoasService.uploadPiture(file, tokenPayload);
+    return this.pessoasService.uploadPicture(file, tokenPayload);
   }
 }

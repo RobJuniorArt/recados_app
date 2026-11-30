@@ -8,6 +8,7 @@ import appConfig from './app.config';
 import { RecadosModule } from 'src/recados/recados.module';
 import { GlobalConfigModule } from 'src/global-config/global-config.module';
 import { AuthModule } from 'src/auth/auth.module';
+import { ServeStaticModule } from '@nestjs/serve-static';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { AuthModule } from 'src/auth/auth.module';
         };
       },
     }),
+    ServeStaticModule.forRoot({}),
     RecadosModule,
     PessoasModule,
     GlobalConfigModule,

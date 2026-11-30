@@ -9,6 +9,7 @@ import { RecadosModule } from 'src/recados/recados.module';
 import { GlobalConfigModule } from 'src/global-config/global-config.module';
 import { AuthModule } from 'src/auth/auth.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import * as path from 'path';
 
 @Module({
   imports: [
@@ -40,7 +41,10 @@ import { ServeStaticModule } from '@nestjs/serve-static';
         };
       },
     }),
-    ServeStaticModule.forRoot({}),
+    ServeStaticModule.forRoot({
+      rootPath: path.resolve(__dirname, '..', '..', 'pictures'),
+      serveRoot: '/pictures',
+    }),
     RecadosModule,
     PessoasModule,
     GlobalConfigModule,

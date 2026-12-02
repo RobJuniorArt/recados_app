@@ -12,7 +12,7 @@ describe('PessoasService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [PessoasService],
+      providers: [PessoasService, {}],
     }).compile();
   });
 

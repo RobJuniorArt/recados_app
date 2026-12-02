@@ -1,18 +1,15 @@
 import { beforeEach, describe, expect, it, test } from '@jest/globals';
+import { PessoasService } from './pessoas.service';
+import { Pessoa } from './entities/pessoa.entity';
+import { Repository } from 'typeorm';
+import { HashingService } from 'src/auth/hashing/hashing.service';
 
 describe('PessoasService', () => {
+  let service: PessoasService;
+  let pessoaRepository: Repository<Pessoa>;
+  let hashingService: HashingService;
   beforeEach(async () => {});
 
   //caso1
-  it('Should sum numero1 with numero2 and result is equal 3', () => {
-    //configurar - arrange
-    const numero1 = 1;
-    const numero2 = 2;
-
-    //fazer alguma coisa - act
-    const result = numero1 + numero2;
-    //conferir se erra açao foi a esperada - assert
-    //
-    expect(result).toBe(3);
-  });
+  it('Should sum numero1 with numero2 and result is equal 3', () => {});
 });

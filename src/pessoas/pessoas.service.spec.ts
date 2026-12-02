@@ -25,6 +25,12 @@ describe('PessoasService', () => {
         },
       ],
     }).compile();
+
+    service = module.get<PessoasService>(PessoasService);
+    pessoaRepository = module.get<Repository<Pessoa>>(
+      getRepositoryToken(Pessoa),
+    );
+    hashingService = module.get<HashingService>(HashingService);
   });
 
   //caso1

@@ -1,9 +1,7 @@
 import { beforeEach, describe, expect, it, test } from '@jest/globals';
 
 describe('PessoasService', () => {
-  beforeEach(async () => {
-    console.log('é executado antes de cada test');
-  });
+  beforeEach(async () => {});
 
   //caso1
   it('Should sum numero1 with numero2 and result is equal 3', () => {

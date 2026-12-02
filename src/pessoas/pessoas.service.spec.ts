@@ -7,7 +7,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 
 describe('PessoasService', () => {
-  let service: PessoasService;
+  let pessoaService: PessoasService;
   let pessoaRepository: Repository<Pessoa>;
   let hashingService: HashingService;
 
@@ -26,7 +26,7 @@ describe('PessoasService', () => {
       ],
     }).compile();
 
-    service = module.get<PessoasService>(PessoasService);
+    pessoaService = module.get<PessoasService>(PessoasService);
     pessoaRepository = module.get<Repository<Pessoa>>(
       getRepositoryToken(Pessoa),
     );
@@ -34,5 +34,7 @@ describe('PessoasService', () => {
   });
 
   //caso1
-  it('Should sum numero1 with numero2 and result is equal 3', () => {});
+  it('pessoaService it should be defined', () => {
+    expect(pessoaService).toBeDefined();
+  });
 });

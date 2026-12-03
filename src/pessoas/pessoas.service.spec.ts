@@ -37,4 +37,10 @@ describe('PessoasService', () => {
   it('pessoaService it should be defined', () => {
     expect(pessoaService).toBeDefined();
   });
+
+  describe('create', () => {
+    it('shoud create a new person', () => {
+      //
+    });
+  });
 });

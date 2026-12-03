@@ -41,10 +41,11 @@ describe('PessoasService', () => {
   describe('create', () => {
     it('shoud create a new person', () => {
       // CreatePessoaDto
-      //Que o hashing service tenha o merodo hash
-      //Saber se o hashing service foi chamado com createPessoaDto
-      //Saber se o pessoaRepository.create foi chamado com dados pessoa'
-      //saber se pessoaRepository.save foi chamado com a pessoa criada.
+      // Que o hashing service tenha o merodo hash
+      // Saber se o hashing service foi chamado com createPessoaDto
+      // Saber se o pessoaRepository.create foi chamado com dados pessoa'
+      // saber se pessoaRepository.save foi chamado com a pessoa criada.
+      // o retorno final deve ser a nova pessoa criada - expect
     });
   });
 });

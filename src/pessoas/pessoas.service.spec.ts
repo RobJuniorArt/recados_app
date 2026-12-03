@@ -40,7 +40,9 @@ describe('PessoasService', () => {
 
   describe('create', () => {
     it('shoud create a new person', () => {
-      //
+      // CreatePessoaDto
+      //Que o hashing service tenha o merodo hash
+      //Saber se o hashing service foi chamado com createPessoaDto
     });
   });
 });

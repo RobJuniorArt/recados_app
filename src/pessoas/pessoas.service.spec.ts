@@ -43,6 +43,8 @@ describe('PessoasService', () => {
       // CreatePessoaDto
       //Que o hashing service tenha o merodo hash
       //Saber se o hashing service foi chamado com createPessoaDto
+      //Saber se o pessoaRepository.create foi chamado com dados pessoa'
+      //saber se pessoaRepository.save foi chamado com a pessoa criada.
     });
   });
 });

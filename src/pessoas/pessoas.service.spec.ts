@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { HashingService } from 'src/auth/hashing/hashing.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { CreatePessoaDto } from './dto/create-pessoa.dto';
 
 describe('PessoasService', () => {
   let pessoaService: PessoasService;
@@ -39,13 +40,19 @@ describe('PessoasService', () => {
   });
 
   describe('create', () => {
-    it('shoud create a new person', () => {
+    it('shoud create a new person', async () => {
       // CreatePessoaDto
+      const createPessoaDto: CreatePessoaDto = {
+        email: 'luiz@gmail.com',
+        name: 'luiz',
+        password: '123456',
+      };
       // Que o hashing service tenha o merodo hash
       // Saber se o hashing service foi chamado com createPessoaDto
       // Saber se o pessoaRepository.create foi chamado com dados pessoa'
       // saber se pessoaRepository.save foi chamado com a pessoa criada.
       // o retorno final deve ser a nova pessoa criada - expect
+      await pessoaService.create(createPessoaDto);
     });
   });
 });

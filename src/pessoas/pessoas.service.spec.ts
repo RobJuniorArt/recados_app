@@ -58,22 +58,15 @@ describe('PessoasService', () => {
       const novaPessoa = {
         id: 1,
         name: createPessoaDto.name,
-        passwordHash: 'HASHDESENHA',
         email: createPessoaDto.email,
         passwordHash,
       };
-
-      // Que o hashing service tenha o merodo hash
-      // Saber se o hashing service foi chamado com createPessoaDto.password
-      // Saber se o pessoaRepository.create foi chamado com dados pessoa'
-      // saber se pessoaRepository.save foi chamado com a pessoa criada.
-      // o retorno final deve ser a nova pessoa criada - expect
 
       jest.spyOn(hashingService, 'hash').mockResolvedValue('HASHDESENHA');
       jest.spyOn(pessoaRepository, 'create').mockReturnValue(novaPessoa as any);
 
       //act
-      await pessoaService.create(createPessoaDto);
+      const result = await pessoaService.create(createPessoaDto);
 
       //assert
       expect(hashingService.hash).toHaveBeenCalledWith(
@@ -84,6 +77,8 @@ describe('PessoasService', () => {
         passwordHash: 'HASHDESENHA',
         email: createPessoaDto.email,
       });
+      expect(pessoaRepository.save).toHaveBeenCalledWith(novaPessoa);
+      expect(result).toEqual(novaPessoa);
     });
   });
 });

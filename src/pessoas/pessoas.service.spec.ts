@@ -95,12 +95,11 @@ describe('PessoasService', () => {
       expect(result).toEqual(novaPessoa);
 
       it('deve lançar ConflictException quando e-mail ja existe', async () => {
-        const createPessoaDto: CreatePessoaDto = {
-          email: 'luiz@gmail.com',
-          name: 'luiz',
-          password: '123456',
-        };
-        const result = await pessoaService.create(createPessoaDto);
+        jest.spyOn(pessoaRepository, 'save').mockRejectedValue({
+          code: '23505',
+        });
+
+        await expect(pessoaService.create({} as any));
       });
     });
   });

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, test } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { PessoasService } from './pessoas.service';
 import { Pessoa } from './entities/pessoa.entity';
 import { Repository } from 'typeorm';
@@ -18,11 +18,16 @@ describe('PessoasService', () => {
         PessoasService,
         {
           provide: getRepositoryToken(Pessoa),
-          useValue: {},
+          useValue: {
+            save: jest.fn(),
+            create: jest.fn(),
+          },
         },
         {
           provide: HashingService,
-          useValue: {},
+          useValue: {
+            hash: jest.fn(),
+          },
         },
       ],
     }).compile();

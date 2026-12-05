@@ -62,11 +62,17 @@ describe('PessoasService', () => {
         passwordHash,
       };
 
+      // Como o valor retornado por hashingService.hash é necessário
+      // vamos simular este valor.
       jest.spyOn(hashingService, 'hash').mockResolvedValue('HASHDESENHA');
+      // Como a pessoa retornada por pessoaRepository.create é necessária em
+      // Pessoa.repository.save Vamos simular esse valor.
       jest.spyOn(pessoaRepository, 'create').mockReturnValue(novaPessoa as any);
 
-      //act
+
+      //act -> ação
       const result = await pessoaService.create(createPessoaDto);
+
 
       //assert
       expect(hashingService.hash).toHaveBeenCalledWith(

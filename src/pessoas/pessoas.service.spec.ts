@@ -47,6 +47,7 @@ describe('PessoasService', () => {
   describe('create', () => {
     it('shoud create a new person', async () => {
       // CreatePessoaDto
+      //arange
       const createPessoaDto: CreatePessoaDto = {
         email: 'luiz@gmail.com',
         name: 'luiz',
@@ -57,7 +58,12 @@ describe('PessoasService', () => {
       // Saber se o pessoaRepository.create foi chamado com dados pessoa'
       // saber se pessoaRepository.save foi chamado com a pessoa criada.
       // o retorno final deve ser a nova pessoa criada - expect
+
+      //act
       await pessoaService.create(createPessoaDto);
+
+      //assert
+      expect(hashingService.hash).toHaveBeenCalledTimes(1);
     });
   });
 });

@@ -77,6 +77,7 @@ describe('PessoasService', () => {
       expect(hashingService.hash).toHaveBeenCalledWith(
         createPessoaDto.password,
       );
+
       // O metodo pessoaRepository.create foi chamado com os dados da nova
       //pessoa com o hash de senha gerado por hashinhService.hash?
       expect(pessoaRepository.create).toHaveBeenCalledWith({
@@ -92,6 +93,15 @@ describe('PessoasService', () => {
       // O resultado do metodo pessoaService.create retornou a nova
       // pessoa criada?
       expect(result).toEqual(novaPessoa);
+
+      it('deve lançar ConflictException quando e-mail ja existe', async () => {
+        const createPessoaDto: CreatePessoaDto = {
+          email: 'luiz@gmail.com',
+          name: 'luiz',
+          password: '123456',
+        };
+        const result = await pessoaService.create(createPessoaDto);
+      });
     });
   });
 });

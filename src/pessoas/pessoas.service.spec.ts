@@ -54,7 +54,7 @@ describe('PessoasService', () => {
         password: '123456',
       };
       // Que o hashing service tenha o merodo hash
-      // Saber se o hashing service foi chamado com createPessoaDto
+      // Saber se o hashing service foi chamado com createPessoaDto.password
       // Saber se o pessoaRepository.create foi chamado com dados pessoa'
       // saber se pessoaRepository.save foi chamado com a pessoa criada.
       // o retorno final deve ser a nova pessoa criada - expect
@@ -63,7 +63,9 @@ describe('PessoasService', () => {
       await pessoaService.create(createPessoaDto);
 
       //assert
-      expect(hashingService.hash).toHaveBeenCalledTimes(1);
+      expect(hashingService.hash).toHaveBeenCalledWith(
+        createPessoaDto.password,
+      );
     });
   });
 });

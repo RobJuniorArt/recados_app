@@ -53,6 +53,9 @@ describe('PessoasService', () => {
         name: 'luiz',
         password: '123456',
       };
+
+      const passwordHash = 'HASHDESENHA';
+
       // Que o hashing service tenha o merodo hash
       // Saber se o hashing service foi chamado com createPessoaDto.password
       // Saber se o pessoaRepository.create foi chamado com dados pessoa'
@@ -68,6 +71,11 @@ describe('PessoasService', () => {
       expect(hashingService.hash).toHaveBeenCalledWith(
         createPessoaDto.password,
       );
+      expect(pessoaRepository.create).toHaveBeenCalledWith({
+        name: createPessoaDto.name,
+        passwordHash: 'HASHDESENHA',
+        email: createPessoaDto.email,
+      });
     });
   });
 });

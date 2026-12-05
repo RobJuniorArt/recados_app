@@ -6,6 +6,7 @@ import { HashingService } from 'src/auth/hashing/hashing.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { CreatePessoaDto } from './dto/create-pessoa.dto';
+import { ConflictException } from '@nestjs/common';
 
 describe('PessoasService', () => {
   let pessoaService: PessoasService;
@@ -99,7 +100,9 @@ describe('PessoasService', () => {
           code: '23505',
         });
 
-        await expect(pessoaService.create({} as any));
+        await expect(pessoaService.create({} as any)).rejects.toThrow(
+          ConflictException,
+        );
       });
     });
   });

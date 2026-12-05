@@ -59,6 +59,8 @@ describe('PessoasService', () => {
       // saber se pessoaRepository.save foi chamado com a pessoa criada.
       // o retorno final deve ser a nova pessoa criada - expect
 
+      jest.spyOn(hashingService, 'hash').mockResolvedValue('HASHDESENHA');
+
       //act
       await pessoaService.create(createPessoaDto);
 

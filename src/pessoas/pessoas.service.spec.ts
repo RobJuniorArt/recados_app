@@ -69,21 +69,28 @@ describe('PessoasService', () => {
       // Pessoa.repository.save Vamos simular esse valor.
       jest.spyOn(pessoaRepository, 'create').mockReturnValue(novaPessoa as any);
 
-
       //act -> ação
       const result = await pessoaService.create(createPessoaDto);
 
-
       //assert
+      // O metodo hashingService.hash foi chamado com createPessoaDto.password
       expect(hashingService.hash).toHaveBeenCalledWith(
         createPessoaDto.password,
       );
+      // O metodo pessoaRepository.create foi chamado com os dados da nova
+      //pessoa com o hash de senha gerado por hashinhService.hash?
       expect(pessoaRepository.create).toHaveBeenCalledWith({
         name: createPessoaDto.name,
         passwordHash: 'HASHDESENHA',
         email: createPessoaDto.email,
       });
+
+      // O metodo pessoaRepository.Save foi chamado com os dados da nova
+      //pessoa criada por pessoaRepository.Create?
       expect(pessoaRepository.save).toHaveBeenCalledWith(novaPessoa);
+
+      // O resultado do metodo pessoaService.create retornou a nova
+      // pessoa criada?
       expect(result).toEqual(novaPessoa);
     });
   });

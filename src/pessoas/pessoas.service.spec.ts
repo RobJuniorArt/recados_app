@@ -116,4 +116,18 @@ describe('PessoasService', () => {
       });
     });
   });
+
+  describe('findOne', () => {
+    it('should return one person if person is find', async () => {
+      const pessoaId = 1;
+      const pessoaEncontrada = {
+        id: pessoaId,
+        nome: 'Luiz',
+        email: 'luiz@email.com',
+        passwordHash: '123456',
+      };
+
+      
+    });
+  });
 });

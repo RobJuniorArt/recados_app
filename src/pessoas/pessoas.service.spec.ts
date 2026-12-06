@@ -128,7 +128,13 @@ describe('PessoasService', () => {
         passwordHash: '123456',
       };
 
+      jest
+        .spyOn(pessoaRepository, 'findOneBy')
+        .mockResolvedValue(pessoaEncontrada as any);
+
       const result = await pessoaService.findOne(pessoaId);
+
+      expect(result).toEqual(pessoaEncontrada);
     });
   });
 });

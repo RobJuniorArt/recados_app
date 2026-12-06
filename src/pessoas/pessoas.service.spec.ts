@@ -6,7 +6,7 @@ import { HashingService } from 'src/auth/hashing/hashing.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { CreatePessoaDto } from './dto/create-pessoa.dto';
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 
 describe('PessoasService', () => {
   let pessoaService: PessoasService;
@@ -135,6 +135,20 @@ describe('PessoasService', () => {
       const result = await pessoaService.findOne(pessoaId);
 
       expect(result).toEqual(pessoaEncontrada);
+    });
+
+    it('don`t should return one person', async () => {
+      const pessoaId = 1;
+      const pessoaEncontrada = {
+        id: pessoaId,
+        nome: 'Luiz',
+        email: 'luiz@email.com',
+        passwordHash: '123456',
+      };
+
+      await expect(pessoaService.findOne(pessoaId)).rejects.toThrow(
+        new NotFoundException('Mensagem'),
+      );
     });
   });
 });

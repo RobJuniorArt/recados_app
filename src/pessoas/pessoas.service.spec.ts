@@ -22,6 +22,7 @@ describe('PessoasService', () => {
           useValue: {
             save: jest.fn(),
             create: jest.fn(),
+            findOneBy: jest.fn(),
           },
         },
         {
@@ -127,7 +128,7 @@ describe('PessoasService', () => {
         passwordHash: '123456',
       };
 
-      
+      const result = await pessoaService.findOne(pessoaId);
     });
   });
 });

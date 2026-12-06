@@ -138,15 +138,7 @@ describe('PessoasService', () => {
     });
 
     it('don`t should return one person', async () => {
-      const pessoaId = 1;
-      const pessoaEncontrada = {
-        id: pessoaId,
-        nome: 'Luiz',
-        email: 'luiz@email.com',
-        passwordHash: '123456',
-      };
-
-      await expect(pessoaService.findOne(pessoaId)).rejects.toThrow(
+      await expect(pessoaService.findOne(1)).rejects.toThrow(
         new NotFoundException('Mensagem'),
       );
     });

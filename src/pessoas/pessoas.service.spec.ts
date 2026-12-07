@@ -9,7 +9,7 @@ import { CreatePessoaDto } from './dto/create-pessoa.dto';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 
 describe('PessoasService', () => {
-  let pessoaService: PessoasService;
+  let pessoasService: PessoasService;
   let pessoaRepository: Repository<Pessoa>;
   let hashingService: HashingService;
 
@@ -34,7 +34,7 @@ describe('PessoasService', () => {
       ],
     }).compile();
 
-    pessoaService = module.get<PessoasService>(PessoasService);
+    pessoasService = module.get<PessoasService>(PessoasService);
     pessoaRepository = module.get<Repository<Pessoa>>(
       getRepositoryToken(Pessoa),
     );
@@ -43,7 +43,7 @@ describe('PessoasService', () => {
 
   //caso1
   it('pessoaService it should be defined', () => {
-    expect(pessoaService).toBeDefined();
+    expect(pessoasService).toBeDefined();
   });
 
   describe('create', () => {
@@ -72,7 +72,7 @@ describe('PessoasService', () => {
       jest.spyOn(pessoaRepository, 'create').mockReturnValue(novaPessoa as any);
 
       //act -> ação
-      const result = await pessoaService.create(createPessoaDto);
+      const result = await pessoasService.create(createPessoaDto);
 
       //assert
       // O metodo hashingService.hash foi chamado com createPessoaDto.password
@@ -101,17 +101,17 @@ describe('PessoasService', () => {
           code: '23505',
         });
 
-        await expect(pessoaService.create({} as any)).rejects.toThrow(
+        await expect(pessoasService.create({} as any)).rejects.toThrow(
           ConflictException,
         );
       });
 
-      it('deve lançar ConflictException quando e-mail ja existe', async () => {
+      it('should have launch generic error when one error is launched', async () => {
         jest
           .spyOn(pessoaRepository, 'save')
           .mockRejectedValue(new Error('Erro genérico'));
 
-        await expect(pessoaService.create({} as any)).rejects.toThrow(
+        await expect(pessoasService.create({} as any)).rejects.toThrow(
           new Error('Erro genérico'),
         );
       });
@@ -119,7 +119,7 @@ describe('PessoasService', () => {
   });
 
   describe('findOne', () => {
-    it('should return one person if person is find', async () => {
+    it('should return one person if person is founded', async () => {
       const pessoaId = 1;
       const pessoaEncontrada = {
         id: pessoaId,
@@ -132,15 +132,21 @@ describe('PessoasService', () => {
         .spyOn(pessoaRepository, 'findOneBy')
         .mockResolvedValue(pessoaEncontrada as any);
 
-      const result = await pessoaService.findOne(pessoaId);
+      const result = await pessoasService.findOne(pessoaId);
 
       expect(result).toEqual(pessoaEncontrada);
     });
 
-    it('don`t should return one person', async () => {
-      await expect(pessoaService.findOne(1)).rejects.toThrow(
+    it('should launch one error if person not founded', async () => {
+      await expect(pessoasService.findOne(1)).rejects.toThrow(
         new NotFoundException('Mensagem'),
       );
+    });
+  });
+
+  describe('findAll', () => {
+    it('should return one person if person is founded', async () => {
+      //
     });
   });
 });

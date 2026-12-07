@@ -23,6 +23,7 @@ describe('PessoasService', () => {
             save: jest.fn(),
             create: jest.fn(),
             findOneBy: jest.fn(),
+            find: jest.fn(),
           },
         },
         {
@@ -145,8 +146,11 @@ describe('PessoasService', () => {
   });
 
   describe('findAll', () => {
-    it('should return one person if person is founded', async () => {
-      //
+    it('should return all persons', async () => {
+      const pessoasMock: Pessoa[] = [];
+      jest.spyOn(pessoaRepository, 'find').mockResolvedValue(pessoasMock);
+      const result = await pessoasService.findAll();
+      expect(result).toEqual(pessoasMock);
     });
   });
 });

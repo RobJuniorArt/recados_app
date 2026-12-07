@@ -147,10 +147,22 @@ describe('PessoasService', () => {
 
   describe('findAll', () => {
     it('should return all persons', async () => {
-      const pessoasMock: Pessoa[] = [];
+      const pessoasMock: Pessoa[] = [
+        {
+          id: 1,
+          name: 'Luiz',
+          email: 'luiz@email.com',
+          passwordHash: '123456',
+        } as Pessoa,
+      ];
       jest.spyOn(pessoaRepository, 'find').mockResolvedValue(pessoasMock);
       const result = await pessoasService.findAll();
       expect(result).toEqual(pessoasMock);
+      expect(pessoaRepository.find).toHaveBeenCalledWith({
+        order: {
+          id: 'desc',
+        },
+      });
     });
   });
 });

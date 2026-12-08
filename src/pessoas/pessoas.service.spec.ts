@@ -198,6 +198,16 @@ describe('PessoasService', () => {
       );
 
       //assert
+
+      expect(result).toEqual(updatedPessoa);
+      expect(hashingService.hash).toHaveBeenCalledWith(
+        updatePessoaDto.password,
+      );
+      expect(pessoaRepository.preload).toHaveBeenCalledWith({
+        id: pessoaId,
+        name: updatePessoaDto.nome,
+        passwordHash,
+      });
     });
   });
 });

@@ -24,6 +24,7 @@ describe('PessoasService', () => {
             create: jest.fn(),
             findOneBy: jest.fn(),
             find: jest.fn(),
+            preload: jest.fn(),
           },
         },
         {
@@ -174,7 +175,7 @@ describe('PessoasService', () => {
         nome: 'Joana',
         password: '654321',
       };
-      const tokenPayload = { sub: pessoaId };
+      const tokenPayload = { sub: pessoaId } as any;
       const passwordHash = 'HASHDESENHA';
       const updatedPessoa = {
         id: pessoaId,
@@ -183,9 +184,17 @@ describe('PessoasService', () => {
       };
 
       jest.spyOn(hashingService, 'hash').mockResolvedValueOnce(passwordHash);
+      jest
+        .spyOn(pessoaRepository, 'preload')
+        .mockResolvedValue(updatedPessoa as any);
+      jest
+        .spyOn(pessoaRepository, 'save')
+        .mockResolvedValue(updatedPessoa as any);
       //act
 
+
       //assert
+
     });
   });
 });

@@ -165,4 +165,21 @@ describe('PessoasService', () => {
       });
     });
   });
+
+  describe('update', () => {
+    it('should update one person if user is authorized', async () => {
+      //arrange
+      const pessoaId = 1;
+      const updatePessoaDto = {
+        nome: 'Joana',
+        password: '654321',
+      };
+      const tokenPayload = { sub: pessoaId };
+      
+      
+      //act
+
+      //assert
+    });
+  });
 });

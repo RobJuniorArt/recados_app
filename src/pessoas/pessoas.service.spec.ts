@@ -208,6 +208,7 @@ describe('PessoasService', () => {
         name: updatePessoaDto.nome,
         passwordHash,
       });
+      expect(pessoaRepository.save).toHaveBeenCalledWith(updatedPessoa);
     });
   });
 });

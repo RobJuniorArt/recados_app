@@ -175,8 +175,14 @@ describe('PessoasService', () => {
         password: '654321',
       };
       const tokenPayload = { sub: pessoaId };
-      
-      
+      const passwordHash = 'HASHDESENHA';
+      const updatedPessoa = {
+        id: pessoaId,
+        nome: 'Joana',
+        passwordHash,
+      };
+
+      jest.spyOn(hashingService, 'hash').mockResolvedValueOnce(passwordHash);
       //act
 
       //assert

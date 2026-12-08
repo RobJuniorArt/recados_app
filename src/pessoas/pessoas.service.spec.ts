@@ -191,10 +191,13 @@ describe('PessoasService', () => {
         .spyOn(pessoaRepository, 'save')
         .mockResolvedValue(updatedPessoa as any);
       //act
-
+      const result = await pessoasService.update(
+        pessoaId,
+        updatePessoaDto,
+        tokenPayload,
+      );
 
       //assert
-
     });
   });
 });

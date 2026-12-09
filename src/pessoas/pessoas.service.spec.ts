@@ -249,7 +249,7 @@ describe('PessoasService', () => {
     });
   });
 
-describe('remove', () => {
+  describe('remove', () => {
     it('deve remover uma pessoa se autorizado', async () => {
       // Arrange
       const pessoaId = 1; // Pessoa com ID 1
@@ -272,9 +272,42 @@ describe('remove', () => {
       // Espero que findOne do pessoaService seja chamado com o ID da pessoa
       expect(pessoasService.findOne).toHaveBeenCalledWith(pessoaId);
       // Espero que o remove do repositório seja chamado com a pessoa existente
-      expect(pessoaRepository.remove).toHaveBeenCalledWith(existingPessoa as any);
+      expect(pessoaRepository.remove).toHaveBeenCalledWith(
+        existingPessoa as any,
+      );
       // Espero que a pessoa apagada seja retornada
       expect(result).toEqual(existingPessoa);
     });
 
+    it('should have to launch ForbiddenException if not authorized', async () => {
+      // Arrange
+      const pessoaId = 1; // Pessoa com ID 1
+      const tokenPayload = { sub: 2 } as any; // Usuário com ID 2
+      const existingPessoa = { id: pessoaId, nome: 'John Doe' }; // Pessoa NÃO é o Usuário
+
+      // Espero que o findOne seja chamado com pessoa existente
+      jest
+        .spyOn(pessoasService, 'findOne')
+        .mockResolvedValue(existingPessoa as any);
+
+      // Espero que o servico rejeite porque o usuário é diferente da pessoa
+      await expect(
+        pessoasService.remove(pessoaId, tokenPayload),
+      ).rejects.toThrow(ForbiddenException);
+    });
+
+    it('should have to launch NotFoundException if person not founded', async () => {
+      const pessoaId = 1;
+      const tokenPayload = { sub: pessoaId } as any;
+
+      // Só precisamos que o findOne lance uma exception e o remove também deve lançar
+      jest
+        .spyOn(pessoasService, 'findOne')
+        .mockRejectedValue(new NotFoundException());
+
+      await expect(
+        pessoasService.remove(pessoaId, tokenPayload),
+      ).rejects.toThrow(NotFoundException);
+    });
+  });
 });

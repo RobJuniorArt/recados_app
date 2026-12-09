@@ -248,4 +248,33 @@ describe('PessoasService', () => {
       ).rejects.toThrow(NotFoundException);
     });
   });
+
+describe('remove', () => {
+    it('deve remover uma pessoa se autorizado', async () => {
+      // Arrange
+      const pessoaId = 1; // Pessoa com ID 1
+      const tokenPayload = { sub: pessoaId } as any; // Usuário com ID 1
+      const existingPessoa = { id: pessoaId, name: 'John Doe' }; // Pessoa é o Usuário
+
+      // findOne do service vai retornar a pessoa existente
+      jest
+        .spyOn(pessoasService, 'findOne')
+        .mockResolvedValue(existingPessoa as any);
+      // O método remove do repositório também vai retornar a pessoa existente
+      jest
+        .spyOn(pessoaRepository, 'remove')
+        .mockResolvedValue(existingPessoa as any);
+
+      // Act
+      const result = await pessoasService.remove(pessoaId, tokenPayload);
+
+      // Assert
+      // Espero que findOne do pessoaService seja chamado com o ID da pessoa
+      expect(pessoasService.findOne).toHaveBeenCalledWith(pessoaId);
+      // Espero que o remove do repositório seja chamado com a pessoa existente
+      expect(pessoaRepository.remove).toHaveBeenCalledWith(existingPessoa as any);
+      // Espero que a pessoa apagada seja retornada
+      expect(result).toEqual(existingPessoa);
+    });
+
 });

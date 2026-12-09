@@ -210,5 +210,20 @@ describe('PessoasService', () => {
       });
       expect(pessoaRepository.save).toHaveBeenCalledWith(updatedPessoa);
     });
+
+    it('deve lançar NotFoundException se a pessoa não existe', async () => {
+      // Arrange
+      const pessoaId = 1;
+      const tokenPayload = { sub: pessoaId } as any;
+      const updatePessoaDto = { name: 'Jane Doe' };
+
+      // Simula que preload retornou null
+      jest.spyOn(pessoaRepository, 'preload').mockResolvedValue(undefined);
+
+      // Act e Assert
+      await expect(
+        pessoasService.update(pessoaId, updatePessoaDto, tokenPayload),
+      ).rejects.toThrow(NotFoundException);
+    });
   });
 });

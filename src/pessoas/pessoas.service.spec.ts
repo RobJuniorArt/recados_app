@@ -310,4 +310,20 @@ describe('PessoasService', () => {
       ).rejects.toThrow(NotFoundException);
     });
   });
+
+  //deve salvar a imagem corretamente e atualizar a pessoa
+  it('should save the image correct and update person', async () => {
+    // Arrange
+    const mockFile = {
+      originalname: 'test.png',
+      size: 2000,
+      buffer: Buffer.from('file content'),
+    } as Express.Multer.File;
+
+    const mockPessoa = {
+      id: 1,
+      name: 'Luiz',
+      email: 'luiz@email.com',
+    } as Pessoa;
+  });
 });

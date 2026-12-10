@@ -7,6 +7,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { CreatePessoaDto } from './dto/create-pessoa.dto';
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   NotFoundException,
@@ -332,6 +333,22 @@ describe('PessoasService', () => {
     jest.spyOn(pessoaRepository, 'save').mockResolvedValue({
       ...mockPessoa,
       picture: '1.png',
+    });
+    //deve lançar BadRequestException se o arquivo for muito pequeno
+    it('Have should launch BadRequestException if file is too small', async () => {
+      // Arrange
+      const mockFile = {
+        originalname: 'test.png',
+        size: 500, // Menor que 1024 bytes
+        buffer: Buffer.from('small content'),
+      } as Express.Multer.File;
+
+      const tokenPayload = { sub: 1 } as any;
+
+      // Act & Assert
+      await expect(
+        pessoasService.uploadPicture(mockFile, tokenPayload),
+      ).rejects.toThrow(BadRequestException);
     });
   });
 });

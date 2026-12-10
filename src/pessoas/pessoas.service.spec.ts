@@ -12,6 +12,10 @@ import {
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
+import * as path from 'path';
+import * as fs from 'fs/promises';
+
+jest.mock('fs/promises'); // Mocka o módulo fs
 
 describe('PessoasService', () => {
   let pessoasService: PessoasService;

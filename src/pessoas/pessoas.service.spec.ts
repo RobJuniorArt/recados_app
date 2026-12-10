@@ -325,5 +325,13 @@ describe('PessoasService', () => {
       name: 'Luiz',
       email: 'luiz@email.com',
     } as Pessoa;
+
+    const tokenPayload = { sub: 1 } as any;
+
+    jest.spyOn(pessoasService, 'findOne').mockResolvedValue(mockPessoa);
+    jest.spyOn(pessoaRepository, 'save').mockResolvedValue({
+      ...mockPessoa,
+      picture: '1.png',
+    });
   });
 });

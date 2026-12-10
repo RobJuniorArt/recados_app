@@ -349,6 +349,27 @@ describe('PessoasService', () => {
       await expect(
         pessoasService.uploadPicture(mockFile, tokenPayload),
       ).rejects.toThrow(BadRequestException);
+
+      //deve lançar NotFoundException se a pessoa não for encontrada
+      it('Have should launch NotFoundException if person not founded', async () => {
+        // Arrange
+        const mockFile = {
+          originalname: 'test.png',
+          size: 2000,
+          buffer: Buffer.from('file content'),
+        } as Express.Multer.File;
+
+        const tokenPayload = { sub: 1 } as any;
+
+        jest
+          .spyOn(pessoasService, 'findOne')
+          .mockRejectedValue(new NotFoundException());
+
+        // Act & Assert
+        await expect(
+          pessoasService.uploadPicture(mockFile, tokenPayload),
+        ).rejects.toThrow(NotFoundException);
+      });
     });
   });
 });

@@ -25,4 +25,15 @@ describe('CreatePessoaDto', () => {
     expect(errors[0].property).toBe('email');
   });
 
+  it('deve falhar se a senha for muito curta', async () => {
+    const dto = new CreatePessoaDto();
+    dto.email = 'teste@example.com';
+    dto.password = '123';
+    dto.name = 'Luiz Otávio';
+
+    const errors = await validate(dto);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors[0].property).toBe('password');
+  });
+
 });

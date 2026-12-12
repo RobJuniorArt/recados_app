@@ -1,0 +1,15 @@
+import { describe, expect, it } from '@jest/globals';
+import { validate } from 'class-validator';
+import { CreatePessoaDto } from './create-pessoa.dto';
+
+describe('CreatePessoaDto', () => {
+  it('deve validar um DTO válido', async () => {
+    const dto = new CreatePessoaDto();
+    dto.email = 'teste@example.com';
+    dto.password = 'senha123';
+    dto.name = 'Luiz Otávio';
+
+    const errors = await validate(dto);
+    expect(errors.length).toBe(0); // Nenhum erro significa que o DTO é válido
+  });
+});

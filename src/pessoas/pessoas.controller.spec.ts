@@ -29,4 +29,15 @@ describe('PessoasController', () => {
     expect(pessoasServiceMock.create).toHaveBeenCalledWith(argument);
     expect(result).toEqual(expected);
   });
+
+  it('findAll - deve usar o PessoaService', async () => {
+    const expected = { anyKey: 'anyValue' };
+
+    jest.spyOn(pessoasServiceMock, 'findAll').mockResolvedValue(expected);
+
+    const result = await controller.findAll();
+
+    expect(pessoasServiceMock.create).toHaveBeenCalled();
+    expect(result).toEqual(expected);
+  });
 });

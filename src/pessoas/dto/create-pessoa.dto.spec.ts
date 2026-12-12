@@ -36,4 +36,15 @@ describe('CreatePessoaDto', () => {
     expect(errors[0].property).toBe('password');
   });
 
+  it('deve falhar se o name for vazio', async () => {
+    const dto = new CreatePessoaDto();
+    dto.email = 'teste@example.com';
+    dto.password = 'senha123';
+    dto.name = '';
+
+    const errors = await validate(dto);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors[0].property).toBe('name');
+  });
+
 });

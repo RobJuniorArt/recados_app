@@ -56,4 +56,28 @@ describe('PessoasController', () => {
     expect(pessoasServiceMock.findOne).toHaveBeenCalledWith(+argument);
     expect(result).toEqual(expected);
   });
+
+  it('update - deve usar o PessoaService com os argumentos corretos', async () => {
+    const argument1 = '1';
+    const argument2 = { key: 'value' };
+    const argument3 = { key: 'value' };
+    const expected = { anyKey: 'anyValue' };
+
+    jest
+      .spyOn(pessoasServiceMock, 'update')
+      .mockResolvedValue(expected as never);
+
+    const result = await controller.update(
+      argument1,
+      argument2 as any,
+      argument3 as any,
+    );
+
+    expect(pessoasServiceMock.update).toHaveBeenCalledWith(
+      +argument1,
+      argument2,
+      argument3,
+    );
+    expect(result).toEqual(expected);
+  });
 });

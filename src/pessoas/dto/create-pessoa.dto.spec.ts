@@ -12,4 +12,17 @@ describe('CreatePessoaDto', () => {
     const errors = await validate(dto);
     expect(errors.length).toBe(0); // Nenhum erro significa que o DTO é válido
   });
+
+  it('deve falhar se o email for inválido', async () => {
+    const dto = new CreatePessoaDto();
+    dto.email = 'email-invalido';
+    dto.password = 'senha123';
+    dto.name = 'Luiz Otávio';
+
+    const errors = await validate(dto);
+
+    expect(errors.length).toBe(1);
+    expect(errors[0].property).toBe('email');
+  });
+
 });

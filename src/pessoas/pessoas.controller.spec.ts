@@ -80,4 +80,22 @@ describe('PessoasController', () => {
     );
     expect(result).toEqual(expected);
   });
+
+  it('remove - deve usar o PessoaService com os argumentos corretos', async () => {
+    const argument1 = 1;
+    const argument2 = { aKey: 'aValue' };
+    const expected = { anyKey: 'anyValue' };
+
+    jest
+      .spyOn(pessoasServiceMock, 'remove')
+      .mockResolvedValue(expected as never);
+
+    const result = await controller.remove(argument1 as any, argument2 as any);
+
+    expect(pessoasServiceMock.remove).toHaveBeenCalledWith(
+      +argument1,
+      argument2,
+    );
+    expect(result).toEqual(expected);
+  });
 });

@@ -97,5 +97,26 @@ describe('PessoasController', () => {
       argument2,
     );
     expect(result).toEqual(expected);
+
+    it('uploadPicture - deve usar o PessoaService com os argumentos corretos', async () => {
+      const argument1 = { aKey: 'aValue' };
+      const argument2 = { bKey: 'bValue' };
+      const expected = { anyKey: 'anyValue' };
+
+      jest
+        .spyOn(pessoasServiceMock, 'uploadPicture')
+        .mockResolvedValue(expected as never);
+
+      const result = await controller.uploadPicture(
+        argument1 as any,
+        argument2 as any,
+      );
+
+      expect(pessoasServiceMock.uploadPicture).toHaveBeenCalledWith(
+        argument1,
+        argument2,
+      );
+      expect(result).toEqual(expected);
+    });
   });
 });

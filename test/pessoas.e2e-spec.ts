@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ServeStaticModule } from '@nestjs/serve-static';
@@ -15,7 +15,7 @@ import { GlobalConfigModule } from '../src/global-config/global-config.module';
 import { PessoasModule } from '../src/pessoas/pessoas.module';
 import { RecadosModule } from '../src/recados/recados.module';
 import globalConfig from 'src/global-config/global.config';
-import { ParseIntIdPipe } from 'src/common/pipes/parse-int-id.pipe';
+import configureApp from '../src/app/config/app.config';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -50,15 +50,7 @@ describe('AppController (e2e)', () => {
     }).compile();
 
     app = module.createNestApplication();
-
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true, //remove chaves que nao estao no DTO
-        forbidNonWhitelisted: true, //levantar erro quando a chave nao existir
-        transform: false, //tenta transformar os tipos de dados de param e dtos
-      }),
-      new ParseIntIdPipe(),
-    );
+    configureApp(app);
 
     await app.init();
   });

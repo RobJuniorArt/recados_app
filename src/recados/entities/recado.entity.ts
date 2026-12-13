@@ -1,4 +1,5 @@
 import { Pessoa } from 'src/pessoas/entities/pessoa.entity';
+import type { Relation } from 'typeorm';
 import {
   Column,
   CreateDateColumn,
@@ -32,10 +33,10 @@ export class Recado {
   //emissor
   @ManyToOne(() => Pessoa, { onDelete: 'CASCADE', onUpdate: 'CASCADE' })
   @JoinColumn({ name: 'de' })
-  de!: Pessoa;
+  de!: Relation<Pessoa>;
 
   //destinatario
   @ManyToOne(() => Pessoa, { onDelete: 'CASCADE', onUpdate: 'CASCADE' })
   @JoinColumn({ name: 'para' })
-  para!: Pessoa;
+  para!: Relation<Pessoa>;
 }

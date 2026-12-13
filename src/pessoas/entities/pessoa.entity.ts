@@ -1,5 +1,6 @@
 import { IsEmail } from 'class-validator';
 import { Recado } from 'src/recados/entities/recado.entity';
+import type { Relation } from 'typeorm';
 import {
   Column,
   CreateDateColumn,
@@ -31,10 +32,10 @@ export class Pessoa {
   updatedAt?: Date;
 
   @OneToMany(() => Recado, (recado) => recado.de)
-  recadosEnviados!: Recado[];
+  recadosEnviados!: Relation<Recado[]>;
 
   @OneToMany(() => Recado, (recado) => recado.de)
-  recadosRecebidos!: Recado[];
+  recadosRecebidos!: Relation<Recado[]>;
 
   @Column({ default: true })
   active!: boolean;

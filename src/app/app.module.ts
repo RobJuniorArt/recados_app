@@ -42,7 +42,7 @@ import * as path from 'path';
       },
     }),
     ServeStaticModule.forRoot({
-      rootPath: path.resolve(__dirname, '..', '..', 'pictures'),
+      rootPath: path.resolve(process.cwd(), 'pictures'),
       serveRoot: '/pictures',
     }),
     RecadosModule,

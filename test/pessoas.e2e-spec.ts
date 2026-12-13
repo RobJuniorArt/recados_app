@@ -24,14 +24,15 @@ describe('AppController (e2e)', () => {
       imports: [
         ConfigModule.forFeature(globalConfig),
         TypeOrmModule.forRoot({
-          type: '',
-          host: '',
-          port: '',
-          username: '',
-          database: '',
-          password: '',
-          autoLoadEntities: '',
-          synchronize: '',
+          type: 'postgres',
+          host: 'localhost',
+          port: 5432,
+          username: 'postgres',
+          database: 'testing',
+          password: '123456',
+          autoLoadEntities: true,
+          synchronize: true,
+          dropSchema: true,
         }),
         ServeStaticModule.forRoot({
           rootPath: path.resolve(process.cwd(), 'pictures'),

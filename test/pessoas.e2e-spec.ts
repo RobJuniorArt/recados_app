@@ -90,6 +90,7 @@ describe('AppController (e2e)', () => {
           createdAt: expect.any(String),
           updatedAt: expect.any(String),
           picture: '',
+          id: expect.any(Number),
         }),
       );
       //assert

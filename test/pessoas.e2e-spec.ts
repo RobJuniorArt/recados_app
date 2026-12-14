@@ -5,7 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import request from 'supertest';
 import { App } from 'supertest/types';
-import { afterEach, beforeEach, describe, it } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import * as path from 'path';
 import { AppController } from '../src/app/app.controller';
 import { AppService } from '../src/app/app.service';
@@ -16,6 +16,7 @@ import { PessoasModule } from '../src/pessoas/pessoas.module';
 import { RecadosModule } from '../src/recados/recados.module';
 import globalConfig from 'src/global-config/global.config';
 import configureApp from '../src/app/config/app.config';
+import { create } from 'domain';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -80,9 +81,11 @@ describe('AppController (e2e)', () => {
         .send(createPessoaDto)
         .expect(HttpStatus.CREATED);
 
-      console.log(response.status);
-      console.log(response.body);
-
+      expect(response.body).toEqual({
+        email: createPessoaDto.email,
+        passwordHash: expect.any(String),
+        name: createPessoaDto.name,
+      });
       //assert
     });
   });

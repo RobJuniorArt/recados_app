@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import { HttpStatus, INestApplication } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ServeStaticModule } from '@nestjs/serve-static';
@@ -68,15 +68,22 @@ describe('AppController (e2e)', () => {
 
   describe('/pessoas (POST)', () => {
     it('should create a person', async () => {
+      //arrange
       const createPessoaDto = {
         email: 'luiz@email.com',
         password: '123456',
         name: 'luiz',
       };
-      const response = await request(app.getHttpServer()).post('/pessoas');
+      //act
+      const response = await request(app.getHttpServer())
+        .post('/pessoas')
+        .send(createPessoaDto)
+        .expect(HttpStatus.CREATED);
 
       console.log(response.status);
       console.log(response.body);
+
+      //assert
     });
   });
 });

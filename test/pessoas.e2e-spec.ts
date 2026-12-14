@@ -65,4 +65,10 @@ describe('AppController (e2e)', () => {
       .expect(200)
       .expect('Hello World!');
   });
+
+  describe('/pessoas (POST)', () => {
+    it('should create a person', async () => {
+      await request(app.getHttpServer()).post('/pessoas');
+    });
+  });
 });

@@ -81,11 +81,17 @@ describe('AppController (e2e)', () => {
         .send(createPessoaDto)
         .expect(HttpStatus.CREATED);
 
-      expect(response.body).toEqual({
-        email: createPessoaDto.email,
-        passwordHash: expect.any(String),
-        name: createPessoaDto.name,
-      });
+      expect(response.body).toEqual(
+        expect.objectContaining({
+          email: createPessoaDto.email,
+          passwordHash: expect.any(String),
+          name: createPessoaDto.name,
+          active: true,
+          createdAt: expect.any(String),
+          updatedAt: expect.any(String),
+          picture: '',
+        }),
+      );
       //assert
     });
   });

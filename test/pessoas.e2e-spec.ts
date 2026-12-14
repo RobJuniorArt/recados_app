@@ -68,7 +68,15 @@ describe('AppController (e2e)', () => {
 
   describe('/pessoas (POST)', () => {
     it('should create a person', async () => {
-      await request(app.getHttpServer()).post('/pessoas');
+      const createPessoaDto = {
+        email: 'luiz@email.com',
+        password: '123456',
+        name: 'luiz',
+      };
+      const response = await request(app.getHttpServer()).post('/pessoas');
+
+      console.log(response.status);
+      console.log(response.body);
     });
   });
 });

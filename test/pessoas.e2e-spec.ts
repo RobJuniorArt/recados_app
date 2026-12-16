@@ -113,11 +113,28 @@ describe('AppController (e2e)', () => {
         .send(createPessoaDto)
         .expect(HttpStatus.CONFLICT);
 
-      expect(response.body.message).toBe('E-mail já está cadastrado.');
+      expect(response.body.message).toBe('E-mail já está cadastrado.'); //valores primitivos
     });
 
+    it('deve gerar um erro de senha curta', async () => {
+      const createPessoaDto: CreatePessoaDto = {
+        email: 'luiz@email.com',
+        name: 'Luiz',
+        password: '123', // Este campo é inválido
+      };
 
+      const response = await request(app.getHttpServer())
+        .post('/pessoas')
+        .send(createPessoaDto)
+        .expect(HttpStatus.BAD_REQUEST);
 
-    
+      expect(response.body.message).toEqual([
+        //objetos e arrays
+        'password must be longer than or equal to 5 characters',
+      ]);
+      expect(response.body.message).toContain(
+        'password must be longer than or equal to 5 characters',
+      );
+    });
   });
 });

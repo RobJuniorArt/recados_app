@@ -17,6 +17,7 @@ import { RecadosModule } from '../src/recados/recados.module';
 import globalConfig from 'src/global-config/global.config';
 import configureApp from '../src/app/config/app.config';
 import { create } from 'domain';
+import { CreatePessoaDto } from 'src/pessoas/dto/create-pessoa.dto';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -70,7 +71,7 @@ describe('AppController (e2e)', () => {
   describe('/pessoas (POST)', () => {
     it('should create a person', async () => {
       //arrange
-      const createPessoaDto = {
+      const createPessoaDto: CreatePessoaDto = {
         email: 'luiz@email.com',
         password: '123456',
         name: 'luiz',
@@ -95,5 +96,28 @@ describe('AppController (e2e)', () => {
       );
       //assert
     });
+
+    it('should generate one error of email exist', async () => {
+      const createPessoaDto: CreatePessoaDto = {
+        email: 'luiz@email.com',
+        name: 'Luiz',
+        password: '123456',
+      };
+      await request(app.getHttpServer())
+        .post('/pessoas')
+        .send(createPessoaDto)
+        .expect(HttpStatus.CREATED);
+
+      const response = await request(app.getHttpServer())
+        .post('/pessoas')
+        .send(createPessoaDto)
+        .expect(HttpStatus.CONFLICT);
+
+      expect(response.body.message).toBe('E-mail já está cadastrado.');
+    });
+
+
+
+    
   });
 });

@@ -157,9 +157,19 @@ describe('AppController (e2e)', () => {
     });
 
     it('should have to return person when user is logged', async () => {
+      const createPessoaDto: CreatePessoaDto = {
+        email: 'luiz@email.com',
+        name: 'Luiz',
+        password: '123456', // Este campo é inválido
+      };
+
       const pessoaResponse = await request(app.getHttpServer())
         .post('/pessoas')
-        .send({ email: 'luiz@email.com', name: 'Luiz', password: '123456' })
+        .send({
+          email: createPessoaDto.email,
+          name: createPessoaDto.name,
+          password: createPessoaDto.password,
+        })
         .expect(HttpStatus.CREATED);
 
       const loginResponse = await request(app.getHttpServer())
@@ -168,12 +178,18 @@ describe('AppController (e2e)', () => {
 
       const response = await request(app.getHttpServer())
         .post('/pessoas' + pessoaResponse.body.id)
+        .set('Authorization', `Bearer ${loginResponse.body.accessToken}`)
         .expect(HttpStatus.UNAUTHORIZED);
 
       expect(response.body).toEqual({
-        message: 'não logado!',
-        error: 'Unauthorized',
-        statusCode: 401,
+        email: createPessoaDto.email,
+        passwordHash: expect.any(String),
+        name: createPessoaDto.name,
+        active: true,
+        createdAt: expect.any(String),
+        updatedAt: expect.any(String),
+        picture: '',
+        id: expect.any(Number), //ID
       });
     });
   });

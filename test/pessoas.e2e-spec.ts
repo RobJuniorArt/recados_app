@@ -147,7 +147,13 @@ describe('AppController (e2e)', () => {
 
       const response = await request(app.getHttpServer())
         .post('/pessoas' + pessoaResponse.body.id)
-        .expect(HttpStatus.OK);
+        .expect(HttpStatus.UNAUTHORIZED);
+
+      expect(response.body).toEqual({
+        message: 'não logado!',
+        error: 'Unauthorized',
+        statusCode: 401,
+      });
     });
   });
 });

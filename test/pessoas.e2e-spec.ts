@@ -138,10 +138,16 @@ describe('AppController (e2e)', () => {
     });
   });
 
-  describe('/pessoas/:id (GET)', async () => {
-    const response = await request(app.getHttpServer())
-      .post('/pessoas')
-      .send({ email: 'luiz@email.com', name: 'Luiz', password: '123456' })
-      .expect(HttpStatus.CREATED);
+  describe('/pessoas/:id (GET)', () => {
+    it('should have to return error when user not logged', async () => {
+      const pessoaResponse = await request(app.getHttpServer())
+        .post('/pessoas')
+        .send({ email: 'luiz@email.com', name: 'Luiz', password: '123456' })
+        .expect(HttpStatus.CREATED);
+
+      const response = await request(app.getHttpServer())
+        .post('/pessoas' + pessoaResponse.body.id)
+        .expect(HttpStatus.OK);
+    });
   });
 });

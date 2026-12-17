@@ -137,4 +137,11 @@ describe('AppController (e2e)', () => {
       );
     });
   });
+
+  describe('/pessoas/:id (GET)', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/pessoas')
+      .send({ email: 'luiz@email.com', name: 'Luiz', password: '123456' })
+      .expect(HttpStatus.CREATED);
+  });
 });

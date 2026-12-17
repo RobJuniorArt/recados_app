@@ -139,11 +139,32 @@ describe('AppController (e2e)', () => {
   });
 
   describe('/pessoas/:id (GET)', () => {
-    it('should have to return error when user not logged', async () => {
+    it('should have to return error unauthorized when user not logged', async () => {
       const pessoaResponse = await request(app.getHttpServer())
         .post('/pessoas')
         .send({ email: 'luiz@email.com', name: 'Luiz', password: '123456' })
         .expect(HttpStatus.CREATED);
+
+      const response = await request(app.getHttpServer())
+        .post('/pessoas' + pessoaResponse.body.id)
+        .expect(HttpStatus.UNAUTHORIZED);
+
+      expect(response.body).toEqual({
+        message: 'não logado!',
+        error: 'Unauthorized',
+        statusCode: 401,
+      });
+    });
+
+    it('should have to return person when user is logged', async () => {
+      const pessoaResponse = await request(app.getHttpServer())
+        .post('/pessoas')
+        .send({ email: 'luiz@email.com', name: 'Luiz', password: '123456' })
+        .expect(HttpStatus.CREATED);
+
+      const loginResponse = await request(app.getHttpServer())
+        .post('/auth')
+        .send({ email: 'luiz@email.com', password: '123456' });
 
       const response = await request(app.getHttpServer())
         .post('/pessoas' + pessoaResponse.body.id)

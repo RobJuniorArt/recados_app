@@ -46,6 +46,7 @@ const createUserAndLogin = async (app: INestApplication) => {
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
+  let authToken: string;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -80,6 +81,7 @@ describe('AppController (e2e)', () => {
     configureApp(app);
 
     await app.init();
+    authToken = await createUserAndLogin(app);
   });
 
   afterEach(async () => {
@@ -197,11 +199,9 @@ describe('AppController (e2e)', () => {
         })
         .expect(HttpStatus.CREATED);
 
-      const accessToken = await createUserAndLogin(app);
-
       const response = await request(app.getHttpServer())
         .post('/pessoas' + pessoaResponse.body.id)
-        .set('Authorization', `Bearer ${accessToken}`)
+        .set('Authorization', `Bearer ${authToken}`)
         .expect(HttpStatus.UNAUTHORIZED);
 
       expect(response.body).toEqual({

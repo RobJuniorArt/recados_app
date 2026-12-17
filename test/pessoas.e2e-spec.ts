@@ -16,8 +16,33 @@ import { PessoasModule } from '../src/pessoas/pessoas.module';
 import { RecadosModule } from '../src/recados/recados.module';
 import globalConfig from 'src/global-config/global.config';
 import configureApp from '../src/app/config/app.config';
-import { create } from 'domain';
 import { CreatePessoaDto } from 'src/pessoas/dto/create-pessoa.dto';
+
+const login = async (
+  app: INestApplication,
+  email: string,
+  password: string,
+) => {
+  const response = await request(app.getHttpServer())
+    .post('/auth')
+    .send({ email, password });
+
+  return response.body.accessToken;
+};
+
+const createUserAndLogin = async (app: INestApplication) => {
+  const nome = 'Any User';
+  const email = 'anyuser@email.com';
+  const password = '123456';
+
+  await request(app.getHttpServer()).post('/pessoas').send({
+    nome,
+    email,
+    password,
+  });
+
+  return login(app, email, password);
+};
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;

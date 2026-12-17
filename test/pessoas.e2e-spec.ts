@@ -174,7 +174,10 @@ describe('AppController (e2e)', () => {
 
       const loginResponse = await request(app.getHttpServer())
         .post('/auth')
-        .send({ email: 'luiz@email.com', password: '123456' });
+        .send({
+          email: createPessoaDto.email,
+          password: createPessoaDto.password,
+        });
 
       const response = await request(app.getHttpServer())
         .post('/pessoas' + pessoaResponse.body.id)

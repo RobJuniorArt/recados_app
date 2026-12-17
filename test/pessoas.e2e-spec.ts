@@ -197,16 +197,11 @@ describe('AppController (e2e)', () => {
         })
         .expect(HttpStatus.CREATED);
 
-      const loginResponse = await request(app.getHttpServer())
-        .post('/auth')
-        .send({
-          email: createPessoaDto.email,
-          password: createPessoaDto.password,
-        });
+      const accessToken = await createUserAndLogin(app);
 
       const response = await request(app.getHttpServer())
         .post('/pessoas' + pessoaResponse.body.id)
-        .set('Authorization', `Bearer ${loginResponse.body.accessToken}`)
+        .set('Authorization', `Bearer ${accessToken}`)
         .expect(HttpStatus.UNAUTHORIZED);
 
       expect(response.body).toEqual({

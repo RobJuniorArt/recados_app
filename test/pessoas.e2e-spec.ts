@@ -216,4 +216,32 @@ describe('AppController (e2e)', () => {
       });
     });
   });
+
+  describe('GET /pessoas', () => {
+    it('deve retornar todas as pessoas', async () => {
+      await request(app.getHttpServer())
+        .post('/pessoas')
+        .send({
+          email: 'luiz@email.com',
+          nome: 'Luiz',
+          password: '123456',
+        })
+        .expect(HttpStatus.CREATED);
+
+      const response = await request(app.getHttpServer())
+        .get('/pessoas')
+        .set('Authorization', `Bearer ${authToken}`)
+        .expect(HttpStatus.OK);
+
+      expect(response.body).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            id: expect.any(Number),
+            email: 'luiz@email.com',
+            nome: 'Luiz',
+          }),
+        ]),
+      );
+    });
+  });
 });

@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app/app.module';
-import configureApp from '../src/app/config/app.config';
+import configureApp from './app/config/app.config';
 import helmet from 'helmet';
 
 async function bootstrap() {

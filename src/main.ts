@@ -8,9 +8,12 @@ async function bootstrap() {
 
   configureApp(app);
 
-  // helmet -> cabeçalhos de segurança no protocolo HTTP
-  // cors -> permitir que outro dominio faça request na sua aplication
-  app.use(helmet);
+  if (process.env.NODE_ENV === 'production') {
+    app.use(helmet());
+    app.enableCors({
+      origin: 'https://meuapp.com.br',
+    });
+  }
 
   await app.listen(process.env.APP_PORT ?? 3000);
 }

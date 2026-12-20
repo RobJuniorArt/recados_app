@@ -349,7 +349,7 @@ describe('AppController (e2e)', () => {
       await request(app.getHttpServer())
         .delete('/pessoas/9999') // ID fictício
         .set('Authorization', `Bearer ${authToken}`)
-        .expect(HttpStatus.NOT_FOUND);
+        .expect(HttpStatus.NOT_FOUND); //aqui os ultimos codigos de teste do curso de nest
     });
   });
 });

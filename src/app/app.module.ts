@@ -9,10 +9,18 @@ import { RecadosModule } from 'src/recados/recados.module';
 import { GlobalConfigModule } from 'src/global-config/global-config.module';
 import { AuthModule } from 'src/auth/auth.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import { ThrottlerModule } from '@nestjs/throttler';
 import * as path from 'path';
 
 @Module({
   imports: [
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000, // time to live m ms
+        limit: 10, // maximo de requests durante o ttl
+        blockDuration: 5000, //tempo de bloqueio
+      },
+    ]),
     ConfigModule.forRoot(),
     ConfigModule.forFeature(appConfig),
     //TypeOrmModule.forRoot({,

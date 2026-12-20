@@ -9,6 +9,9 @@ async function bootstrap() {
 
   configureApp(app);
 
+  // helmet -> cabeçalhos de segurança no protocolo HTTP
+  // cors -> permitir que outro dominio faça request na sua aplication
+
   await app.listen(process.env.APP_PORT ?? 3000);
 }
 bootstrap();

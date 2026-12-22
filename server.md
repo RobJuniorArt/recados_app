@@ -60,7 +60,7 @@ NODE_ENV='production'
 
 !!! ATENÇÃO !!!
 MUDAR .ENV
-DATABASE_SYNCHRONIZE=0
+DATABASE_SYNCHRONIZE=0 //para nao perder dados
 
 # BUILD
 

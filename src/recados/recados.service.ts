@@ -13,6 +13,7 @@ import { PessoasService } from 'src/pessoas/pessoas.service';
 import { paginationDto } from 'src/common/dto/pagination.dto';
 import { ConfigService } from '@nestjs/config';
 import { TokenPayloadDto } from 'src/auth/dto/token-payload.dto';
+import { EmailService } from 'src/email/email.service';
 
 @Injectable({ scope: Scope.DEFAULT }) // O PROVIDER EM QUESTAO É UM SINGLETON
 export class RecadosService {
@@ -21,11 +22,9 @@ export class RecadosService {
     private readonly recadoRepository: Repository<Recado>,
     private readonly pessoaService: PessoasService,
     private readonly configService: ConfigService, //posso passar a tipagem aqui tbm, n faz nada real facilita o desenvolvimento
+    private readonly emailService: EmailService,
   ) {
-    // const databaseUserName = this.configService.get('DB_USERNAME');
-    // console.log(databaseUserName);
     const databaseUserName = this.configService.get<string>('DB_USERNAME'); //posso inferir o tipo aqui
-    //console.log(databaseUserName); trazendo undefined no console.
   }
 
   throwNotFoundError() {
@@ -91,8 +90,10 @@ export class RecadosService {
   ) {
     const { paraId } = createRecadoDto;
 
+    //encontrar a pessoa para quem o recado esta sendo enviado
     const para = await this.pessoaService.findOne(paraId);
 
+    //Encontrar a pessoa que esta criando o recado
     const de = await this.pessoaService.findOne(tokenPayload.sub);
 
     const novoRecado = {
@@ -105,6 +106,9 @@ export class RecadosService {
 
     const recado = await this.recadoRepository.create(novoRecado);
     await this.recadoRepository.save(novoRecado);
+
+    await this.emailService.sendEmail();
+
     return {
       ...recado,
       de: {

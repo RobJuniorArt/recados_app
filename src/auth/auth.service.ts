@@ -46,13 +46,13 @@ export class AuthService {
 
   private async createTokens(pessoa: Pessoa) {
     const accessToken = await this.signJwtAsync<Partial<Pessoa>>(
-      pessoa!.id,
+      pessoa.id,
       this.jwtConfiguration.jwtTtl,
       { email: pessoa?.email },
     );
 
     const refreshToken = await this.signJwtAsync(
-      pessoa!.id,
+      pessoa.id,
       this.jwtConfiguration.jwtRefreshTtl,
     );
 

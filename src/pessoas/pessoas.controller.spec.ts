@@ -51,7 +51,7 @@ describe('PessoasController', () => {
       .spyOn(pessoasServiceMock, 'findOne')
       .mockResolvedValue(expected as never);
 
-    const result = await controller.findOne(argument as any);
+    const result = await controller.findOne(argument);
 
     expect(pessoasServiceMock.findOne).toHaveBeenCalledWith(+argument);
     expect(result).toEqual(expected);

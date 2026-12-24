@@ -107,7 +107,11 @@ export class RecadosService {
     const recado = await this.recadoRepository.create(novoRecado);
     await this.recadoRepository.save(novoRecado);
 
-    await this.emailService.sendEmail();
+    await this.emailService.sendEmail(
+      para.email,
+      `Voce recebeu um recado de "${de.name}"`,
+      createRecadoDto.texto,
+    );
 
     return {
       ...recado,

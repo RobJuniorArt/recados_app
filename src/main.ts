@@ -23,7 +23,7 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, documentBuilderConfig);
-  SwaggerModule.setup('')
+  SwaggerModule.setup('docs', app, document);
 
   await app.listen(process.env.APP_PORT ?? 3000);
 }

@@ -118,11 +118,11 @@ export class RecadosService {
       ...recado,
       de: {
         id: recado.de.id,
-        nome: recado.de.name,
+        name: recado.de.name,
       },
       para: {
         id: recado.para.id,
-        nome: recado.para.name,
+        name: recado.para.name,
       },
     };
   }
@@ -165,7 +165,7 @@ export class RecadosService {
         'Você não pode deletar um recado que não é seu.',
       );
     }
-
-    return this.recadoRepository.remove(recado);
+    await this.recadoRepository.delete(recado.id);
+    return recado;
   }
 }

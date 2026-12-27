@@ -1,10 +1,10 @@
 export class ResponseRecadoDto {
-  id!: string;
+  id!: number;
   texto!: string;
   lido!: boolean;
   data!: Date;
-  createdAt!: Date;
-  updatedAt!: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 
   de!: {
     id: number;

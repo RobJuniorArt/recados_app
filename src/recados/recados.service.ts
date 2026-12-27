@@ -14,6 +14,7 @@ import { paginationDto } from 'src/common/dto/pagination.dto';
 import { ConfigService } from '@nestjs/config';
 import { TokenPayloadDto } from 'src/auth/dto/token-payload.dto';
 import { EmailService } from 'src/email/email.service';
+import { ResponseRecadoDto } from './dto/response-recado.dto';
 
 @Injectable({ scope: Scope.DEFAULT }) // O PROVIDER EM QUESTAO É UM SINGLETON
 export class RecadosService {
@@ -27,11 +28,11 @@ export class RecadosService {
     const databaseUserName = this.configService.get<string>('DB_USERNAME'); //posso inferir o tipo aqui
   }
 
-  throwNotFoundError() {
+  throwNotFoundError(): never {
     throw new NotFoundException('Recado nao encontrado');
   }
 
-  async findAll(paginationDto: paginationDto) {
+  async findAll(paginationDto: paginationDto): Promise<ResponseRecadoDto[]> {
     const { limit = 10, offset = 0 } = paginationDto;
     const recados = await this.recadoRepository.find({
       take: limit,
@@ -57,7 +58,7 @@ export class RecadosService {
     return recados;
   }
 
-  async findOne(id: number) {
+  async findOne(id: number): Promise<ResponseRecadoDto> {
     const recado = await this.recadoRepository.findOne({
       where: {
         id,
@@ -87,7 +88,7 @@ export class RecadosService {
   async create(
     createRecadoDto: CreateRecadoDto,
     tokenPayload: TokenPayloadDto,
-  ) {
+  ): Promise<ResponseRecadoDto> {
     const { paraId } = createRecadoDto;
 
     //encontrar a pessoa para quem o recado esta sendo enviado
@@ -130,7 +131,7 @@ export class RecadosService {
     id: number,
     updateRecadoDto: UpdateRecadoDto,
     tokenPayload: TokenPayloadDto,
-  ) {
+  ): Promise<ResponseRecadoDto> {
     const recado = await this.findOne(id);
 
     if (recado?.de.id !== tokenPayload.sub) {
@@ -149,7 +150,10 @@ export class RecadosService {
     return recado;
   }
 
-  async remove(id: number, tokenPayload: TokenPayloadDto) {
+  async remove(
+    id: number,
+    tokenPayload: TokenPayloadDto,
+  ): Promise<ResponseRecadoDto> {
     const recado = await this.findOne(id);
 
     if (!recado) {

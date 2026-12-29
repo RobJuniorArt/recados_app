@@ -91,7 +91,10 @@ export class RecadosController {
 
   @UseGuards(AuthTokenGuard)
   @ApiBearerAuth()
-  @Delete(':id')
+  @ApiOperation({ summary: 'Excluir um recado' }) // Descrição do endpoint
+  @ApiParam({ name: 'id', description: 'ID do recado', example: 1 }) // Parâmetro da rota
+  @ApiResponse({ status: 200, description: 'Recado excluído com sucesso.' }) // Resposta de sucesso
+  @ApiResponse({ status: 404, description: 'Recado não encontrado.' }) // Resposta de erro
   remove(
     @Param('id') id: number,
     @TokenPayloadParam() tokenPayload: TokenPayloadDto,

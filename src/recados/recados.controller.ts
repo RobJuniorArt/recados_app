@@ -16,6 +16,7 @@ import { paginationDto } from 'src/common/dto/pagination.dto';
 import { AuthTokenGuard } from 'src/auth/guards/auth-token.guard';
 import { TokenPayloadParam } from 'src/auth/params/token-payload.param';
 import { TokenPayloadDto } from 'src/auth/dto/token-payload.dto';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('recados')
 export class RecadosController {
@@ -35,6 +36,7 @@ export class RecadosController {
   }
 
   @UseGuards(AuthTokenGuard)
+  @ApiBearerAuth()
   @Post()
   create(
     @Body() createRecadoDto: CreateRecadoDto,

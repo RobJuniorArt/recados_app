@@ -32,6 +32,13 @@ export class RecadosController {
 
   //encontrar todos os recados
   @Get()
+  @ApiOperation({ summary: 'Obter todos os recados com paginação' }) //descriçao do endpoint
+  @ApiQuery({
+    name: 'offset',
+    required: false,
+    example: 1,
+    description: 'Itens a pular',
+  }) //parametros da query
   async findAll(@Query() paginationDto: paginationDto) {
     const recados = await this.recadosService.findAll(paginationDto);
     return recados;

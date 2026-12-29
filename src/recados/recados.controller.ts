@@ -77,6 +77,10 @@ export class RecadosController {
   @UseGuards(AuthTokenGuard)
   @ApiBearerAuth()
   @Patch(':id')
+  @ApiOperation({ summary: 'Atualizar um recado existente' }) // Descrição da operação
+  @ApiParam({ name: 'id', description: 'ID do recado', example: 1 }) // Parâmetro da rota
+  @ApiResponse({ status: 200, description: 'Recado atualizado com sucesso.' }) // Resposta de sucesso
+  @ApiResponse({ status: 404, description: 'Recado não encontrado.' }) // Resposta de erro
   update(
     @Param('id') id: number,
     @Body() updateRecadoDto: UpdateRecadoDto,

@@ -1,12 +1,6 @@
-import { PartialType } from '@nestjs/mapped-types';
+import { PartialType } from '@nestjs/swagger';
 import { CreateRecadoDto } from './create-recado.dto';
-import {
-  IsBoolean,
-  IsNotEmpty,
-  IsString,
-  MaxLength,
-  MinLength,
-} from 'class-validator';
+import { IsBoolean, IsOptional } from 'class-validator';
 
 export class UpdateRecadoDto extends PartialType(CreateRecadoDto) {
   // @IsString()
@@ -15,5 +9,6 @@ export class UpdateRecadoDto extends PartialType(CreateRecadoDto) {
   // @MaxLength(255)
   // readonly texto!: string;
   @IsBoolean()
-  readonly lido!: boolean;
+  @IsOptional()
+  readonly lido?: boolean;
 }

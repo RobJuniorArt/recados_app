@@ -39,6 +39,13 @@ export class RecadosController {
     example: 1,
     description: 'Itens a pular',
   }) //parametros da query
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    example: 10,
+    description: 'Limite de itens por página',
+  }) //parametros da query
+  @ApiResponse({ status: 200, description: 'Recados retornados com sucesso.' }) // Resposta bem sucedida
   async findAll(@Query() paginationDto: paginationDto) {
     const recados = await this.recadosService.findAll(paginationDto);
     return recados;

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -74,8 +75,16 @@ export class RecadosController {
   @ApiBearerAuth()
   @Post()
   @ApiOperation({ summary: 'Criar um novo recado' }) // Descrição do endpoint
-  @ApiResponse({ status: 201, description: 'Recado criado com sucesso.' }) // Resposta de criação bem-sucedida
-  @ApiResponse({ status: 400, description: 'Dados inválidos.' }) // Resposta de erro
+  @ApiResponse({
+    status: 201,
+    description: 'Recado criado com sucesso.',
+    type: ResponseRecadoDto,
+  }) // Resposta de criação bem-sucedida
+  @ApiResponse({
+    status: 400,
+    description: 'Dados inválidos.',
+    type: BadRequestException,
+  }) // Resposta de erro
   create(
     @Body() createRecadoDto: CreateRecadoDto,
     @TokenPayloadParam() tokenPayload: TokenPayloadDto,

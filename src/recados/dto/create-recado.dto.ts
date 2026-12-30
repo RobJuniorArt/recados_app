@@ -20,6 +20,7 @@ export class CreateRecadoDto {
   @MaxLength(255)
   readonly texto!: string;
 
+  @ApiProperty({ example: 2, description: 'ID do destinatário do recado' })
   @IsPositive()
   paraId!: number;
   // @IsString()

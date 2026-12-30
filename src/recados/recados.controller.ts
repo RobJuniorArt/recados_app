@@ -24,6 +24,7 @@ import {
   ApiQuery,
   ApiParam,
 } from '@nestjs/swagger';
+import { ResponseRecadoDto } from './dto/response-recado.dto';
 
 @ApiTags('Recados')
 @Controller('recados')
@@ -45,7 +46,11 @@ export class RecadosController {
     example: 10,
     description: 'Limite de itens por página',
   }) //parametros da query
-  @ApiResponse({ status: 200, description: 'Recados retornados com sucesso.' }) // Resposta bem sucedida
+  @ApiResponse({
+    status: 200,
+    description: 'Recados retornados com sucesso.',
+    type: [ResponseRecadoDto],
+  }) // Resposta bem sucedida
   async findAll(@Query() paginationDto: paginationDto) {
     const recados = await this.recadosService.findAll(paginationDto);
     return recados;
@@ -55,7 +60,11 @@ export class RecadosController {
   @Get(':id')
   @ApiOperation({ summary: 'Obter um recado específico pelo ID' }) // Descrição da operação
   @ApiParam({ name: 'id', description: 'ID do recado', example: 1 }) // Parâmetro da rota
-  @ApiResponse({ status: 200, description: 'Recado retornado com sucesso.' }) // Resposta bem-sucedida
+  @ApiResponse({
+    status: 200,
+    description: 'Recado retornado com sucesso.',
+    type: ResponseRecadoDto,
+  }) // Resposta bem-sucedida
   @ApiResponse({ status: 404, description: 'Recado não encontrado.' }) // Resposta de erro
   findOne(@Param('id') id: string) {
     return this.recadosService.findOne(+id);
